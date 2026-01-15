@@ -132,6 +132,7 @@ npm run dev
 - macOS: arm64, x64, universal
 - Windows: x64
 - Linux: x64, arm64, armhf
+- Docker (Linux): Suporte via Dockerfile com Xvfb
 
 ## 🔗 Referências
 

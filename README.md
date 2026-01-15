@@ -145,6 +145,20 @@ Após o build, os seguintes binários são criados:
 | Linux (ARM64) | `neu-desk-cli-linux_arm64` |
 | Linux (ARMhf) | `neu-desk-cli-linux_armhf` |
 
+## 🐳 Docker (Linux CLI)
+
+Você pode executar o modo CLI do aplicativo dentro de um container Docker (Linux):
+
+```bash
+# Build da imagem
+docker build -t neu-desk-cli .
+
+# Executar o modo CLI
+docker run --rm neu-desk-cli
+```
+
+Isso executará o aplicativo usando o `xvfb-run` para simular um display e passará o argumento `--run` automaticamente.
+
 ## 🤝 Contribuindo
 
 1. Faça um fork do projeto

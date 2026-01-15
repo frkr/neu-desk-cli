@@ -13,9 +13,9 @@ init();
 // Verifica se está em modo CLI (--run)
 const checkCliMode = async () => {
     if (typeof NL_ARGS !== 'undefined' && NL_ARGS.includes('--run')) {
-        // Log para debug (vai para arquivo de log)
+        // Log para debug (vai para arquivo de log e console no Docker)
         await debug.log('hello world');
-        // Echo para stdout real
+        // Echo para stdout real (se suportado pelo ambiente)
         await os.execCommand('echo "hello world"');
         await app.exit();
         return true;
