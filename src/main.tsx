@@ -15,9 +15,7 @@ const checkCliMode = async () => {
     if (typeof NL_ARGS !== 'undefined' && NL_ARGS.includes('--run')) {
         // Log para debug (vai para arquivo de log e console no Docker)
         await debug.log('hello world');
-        // Echo para stdout real (se suportado pelo ambiente)
-        await os.execCommand('echo "hello world"');
-        await app.exit();
+        await app.exit(0);
         return true;
     }
     return false;

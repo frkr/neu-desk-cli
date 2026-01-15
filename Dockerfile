@@ -32,9 +32,8 @@ COPY . .
 # Build the frontend and the Neutralino application
 RUN npm run build:vite && neu build --release
 
-# Ensure binaries are executable
-RUN chmod +x ./dist/neu-desk-cli/neu-desk-cli-linux_*
+# Ensure binaries and entrypoint are executable
+RUN chmod +x ./dist/neu-desk-cli/neu-desk-cli-linux_* ./entrypoint.sh
 
-# Command to run the CLI mode using xvfb-run
-# Detect architecture and run the corresponding binary
-ENTRYPOINT ["/bin/bash", "-c", "ARCH=$(uname -m); if [ \"$ARCH\" = \"x86_64\" ]; then BIN=\"linux_x64\"; elif [ \"$ARCH\" = \"aarch64\" ]; then BIN=\"linux_arm64\"; else BIN=\"linux_armhf\"; fi; xvfb-run --server-args='-screen 0 1024x768x24' ./dist/neu-desk-cli/neu-desk-cli-$BIN -- --run"]
+# Command to run the CLI mode using entrypoint script
+ENTRYPOINT ["./entrypoint.sh"]
